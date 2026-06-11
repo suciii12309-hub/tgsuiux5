@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>grin.store — UI Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1a2e1a;
+    --dark2: #2a3f2a;
+    --cream: #f5f0e8;
+    --cream2: #ede8e0;
+    --orange: #d4823a;
+    --orange-light: #e8a05a;
+    --white: #ffffff;
+    --gray1: #f8f8f8;
+    --gray2: #e8e8e8;
+    --gray3: #b0b0b0;
+    --gray4: #6b6b6b;
+    --gray5: #333333;
+    --red: #e05252;
+    --green: #2a8a2a;
+    --font: 'Inter', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: #e8e0d4;
+    min-height: 100vh;
+    padding: 40px 24px;
+  }
+
+  /* ── PAGE LABELS ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gray4);
+    margin-bottom: 16px;
+  }
+
+  /* ── LAYOUT ── */
+  .design-canvas {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--gray4);
+    margin-bottom: 48px;
+  }
+
+  /* ── PHONES ROW ── */
+  .phones-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+    align-items: flex-start;
+  }
+
+  .phone-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .phone-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray4);
+  }
+
+  /* ── PHONE FRAME ── */
+  .phone {
+    width: 320px;
+    min-height: 650px;
+    background: var(--cream);
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── STATUS BAR ── */
+  .status-bar {
+    background: var(--dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px 8px;
+    flex-shrink: 0;
+  }
+  .status-bar.light { background: var(--cream); }
+  .status-bar.light .time, .status-bar.light .icons { color: var(--dark); }
+
+  .time { font-size: 12px; font-weight: 700; color: white; letter-spacing: 0.5px; }
+  .icons { display: flex; gap: 5px; align-items: center; color: white; font-size: 10px; }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    background: var(--dark);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .navbar.light { background: var(--cream); border-bottom: 1px solid var(--gray2); }
+
+  .logo { font-size: 16px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+  .logo span { color: var(--orange); }
+  .logo.dark { color: var(--dark); }
+  .logo.dark span { color: var(--orange); }
+
+  .nav-icons { display: flex; gap: 12px; align-items: center; }
+  .nav-icon {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .nav-icon.light { background: var(--gray2); }
+
+  .badge {
+    background: var(--orange);
+    color: white;
+    font-size: 8px;
+    font-weight: 700;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: absolute;
+    top: -3px; right: -3px;
+  }
+  .icon-wrap { position: relative; }
+
+  /* ── SCROLL BODY ── */
+  .phone-body {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+    background: var(--cream);
+  }
+  .phone-body::-webkit-scrollbar { display: none; }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    background: var(--white);
+    border-top: 1px solid var(--gray2);
+    display: flex;
+    flex-shrink: 0;
+    padding: 8px 0 4px;
+  }
+  .bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .bottom-nav-item .nav-icon-svg { font-size: 18px; color: var(--gray3); }
+  .bottom-nav-item.active .nav-icon-svg { color: var(--dark); }
+  .bottom-nav-item span { font-size: 9px; color: var(--gray3); font-weight: 500; }
+  .bottom-nav-item.active span { color: var(--dark); font-weight: 700; }
+  .active-dot {
+    width: 4px; height: 4px;
+    background: var(--dark);
+    border-radius: 50%;
+    margin-top: -2px;
+  }
+
+  /* ══════════════════════════════════════
+     HOME PAGE
+  ══════════════════════════════════════ */
+  .search-bar {
+    margin: 12px 16px;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+  }
+  .search-bar input {
+    border: none; background: transparent;
+    font-family: var(--font); font-size: 12px;
+    color: var(--gray5); flex: 1; outline: none;
+  }
+  .search-bar input::placeholder { color: var(--gray3); }
+  .search-icon { font-size: 13px; color: var(--gray3); }
+
+  .hero-banner {
+    margin: 4px 16px 16px;
+    background: var(--dark);
+    border-radius: var(--radius);
+    padding: 20px 20px 0;
+    overflow: hidden;
+    position: relative;
+    min-height: 160px;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--orange-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .hero-sub { font-size: 11px; color: rgba(255,255,255,0.6); margin-bottom: 14px; }
+  .hero-btn {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: var(--radius-xs);
+    padding: 8px 16px;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .hero-img-row {
+    position: absolute;
+    right: -10px; bottom: 0;
+    display: flex; gap: 8px;
+    align-items: flex-end;
+  }
+  .hero-img-placeholder {
+    width: 90px; height: 80px;
+    border-radius: 8px 8px 0 0;
+    object-fit: cover;
+  }
+  .hero-dots {
+    display: flex; gap: 5px;
+    margin: 8px 0 12px 16px;
+  }
+  .hero-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gray3);
+  }
+  .hero-dot.active { background: var(--dark); width: 16px; border-radius: 3px; }
+
+  .section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 16px;
+    margin-bottom: 12px;
+  }
+  .section-title { font-size: 14px; font-weight: 700; color: var(--gray5); }
+  .see-all { font-size: 11px; color: var(--orange); font-weight: 600; cursor: pointer; }
+
+  .categories-row {
+    display: flex; gap: 10px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .categories-row::-webkit-scrollbar { display: none; }
+  .cat-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    min-width: 52px;
+  }
+  .cat-icon-box {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: var(--shadow);
+    border: 2px solid transparent;
+  }
+  .cat-icon-box.active { border-color: var(--dark); background: var(--dark); }
+  .cat-icon-box.active span { filter: grayscale(1) brightness(10); }
+  .cat-label { font-size: 9px; color: var(--gray4); font-weight: 500; }
+
+  /* product cards */
+  .products-row {
+    display: flex; gap: 12px;
+    padding: 4px 16px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .products-row::-webkit-scrollbar { display: none; }
+
+  .product-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-width: 140px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .product-card:active { transform: scale(0.97); }
+  .product-img {
+    width: 100%; height: 110px;
+    object-fit: cover;
+    display: block;
+    background: var(--gray2);
+  }
+  .product-info { padding: 10px; }
+  .product-name { font-size: 11px; font-weight: 600; color: var(--gray5); margin-bottom: 2px; line-height: 1.3; }
+  .product-category { font-size: 9px; color: var(--gray3); margin-bottom: 6px; }
+  .product-price { font-size: 13px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+  .add-btn {
+    width: 100%;
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-xs);
+    padding: 6px;
+    font-family: var(--font);
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+
+  .new-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 4px 16px 16px;
+  }
+  .new-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .new-card-img {
+    width: 100%; height: 120px;
+    object-fit: cover;
+    background: var(--gray2);
+    display: block;
+  }
+  .new-card-info { padding: 10px; }
+  .new-badge {
+    font-size: 8px; font-weight: 700;
+    background: var(--orange);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    display: inline-block;
+  }
+  .new-badge.green { background: var(--green); }
+
+  /* ══════════════════════════════════════
+     DETAIL PAGE
+  ══════════════════════════════════════ */
+  .detail-img-box {
+    background: var(--gray2);
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .detail-img-box img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .detail-tag {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--orange);
+    color: white;
+    font-size: 9px; font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .detail-back {
+    position: absolute; top: 12px; left: 12px;
+    width: 30px; height: 30px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .detail-content { padding: 16px; }
+  .breadcrumb { font-size: 10px; color: var(--gray3); margin-bottom: 6px; }
+  .detail-title { font-size: 18px; font-weight: 800; color: var(--gray5); margin-bottom: 6px; letter-spacing: -0.3px; }
+  .detail-price { font-size: 22px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+  .stock-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(42,138,42,0.1);
+    color: var(--green);
+    font-size: 10px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .opt-label { font-size: 11px; font-weight: 700; color: var(--gray5); margin-bottom: 8px; }
+  .opts-row { display: flex; gap: 8px; margin-bottom: 14px; }
+  .opt-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+    border: 1.5px solid var(--gray2);
+    color: var(--gray4);
+    cursor: pointer;
+  }
+  .opt-chip.active { border-color: var(--dark); color: var(--dark); background: rgba(26,46,26,0.05); }
+  .divider { height: 1px; background: var(--gray2); margin: 14px 0; }
+  .desc-text { font-size: 12px; color: var(--gray4); line-height: 1.7; }
+  .detail-footer {
+    padding: 12px 16px;
+    background: white;
+    border-top: 1px solid var(--gray2);
+    display: flex; gap: 10px; align-items: center;
+  }
+  .qty-control {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--gray1);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+  }
+  .qty-btn { font-size: 16px; color: var(--dark); cursor: pointer; font-weight: 700; line-height: 1; }
+  .qty-num { font-size: 13px; font-weight: 700; color: var(--gray5); min-width: 16px; text-align: center; }
+  .cart-btn {
+    flex: 1;
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-family: var(--font); font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* ══════════════════════════════════════
+     CART PAGE
+  ══════════════════════════════════════ */
+  .cart-header { padding: 16px; }
+  .cart-title { font-size: 18px; font-weight: 800; color: var(--gray5); margin-bottom: 2px; }
+  .cart-subtitle { font-size: 11px; color: var(--gray3); }
+  .cart-clear { font-size: 11px; color: var(--red); font-weight: 600; cursor: pointer; }
+
+  .cart-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin: 0 16px 10px;
+    display: flex; gap: 10px;
+    box-shadow: var(--shadow);
+    align-items: flex-start;
+  }
+  .cart-item-img {
+    width: 64px; height: 64px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    background: var(--gray2);
+    flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 12px; font-weight: 700; color: var(--gray5); margin-bottom: 2px; }
+  .cart-item-variant { font-size: 10px; color: var(--gray3); margin-bottom: 8px; }
+  .cart-item-row { display: flex; justify-content: space-between; align-items: center; }
+  .cart-item-price { font-size: 14px; font-weight: 800; color: var(--dark); }
+  .cart-qty {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--gray1);
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+  .cart-qty-btn { font-size: 14px; color: var(--dark); cursor: pointer; font-weight: 700; }
+  .cart-qty-num { font-size: 12px; font-weight: 700; color: var(--gray5); min-width: 14px; text-align: center; }
+  .delete-btn { color: var(--red); font-size: 14px; cursor: pointer; padding: 2px; }
+
+  .promo-box {
+    margin: 4px 16px 12px;
+    display: flex; gap: 8px;
+  }
+  .promo-input {
+    flex: 1;
+    background: white;
+    border: 1.5px solid var(--gray2);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: var(--font); font-size: 11px;
+    color: var(--gray4);
+    outline: none;
+  }
+  .promo-input::placeholder { color: var(--gray3); }
+  .promo-apply {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-family: var(--font); font-size: 11px; font-weight: 700;
+    cursor: pointer;
+  }
+
+  .summary-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 0 16px 12px;
+    box-shadow: var(--shadow);
+  }
+  .summary-title { font-size: 13px; font-weight: 700; color: var(--gray5); margin-bottom: 12px; }
+  .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .summary-row span:first-child { font-size: 12px; color: var(--gray4); }
+  .summary-row span:last-child { font-size: 12px; font-weight: 600; color: var(--gray5); }
+  .summary-divider { height: 1px; background: var(--gray2); margin: 10px 0; }
+  .summary-total-row { display: flex; justify-content: space-between; align-items: center; }
+  .summary-total-label { font-size: 13px; font-weight: 700; color: var(--gray5); }
+  .summary-total-price { font-size: 16px; font-weight: 800; color: var(--dark); }
+
+  .checkout-btn {
+    margin: 4px 16px 16px;
+    width: calc(100% - 32px);
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-family: var(--font); font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* ══════════════════════════════════════
+     PROFILE PAGE (NEW)
+  ══════════════════════════════════════ */
+  .profile-cover {
+    height: 100px;
+    background: var(--dark);
+    position: relative;
+  }
+  .profile-cover-accent {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: var(--cream);
+    border-radius: 24px 24px 0 0;
+  }
+  .profile-avatar-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    margin-top: -48px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .profile-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    object-fit: cover;
+    background: var(--gray2);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+  .profile-name { font-size: 16px; font-weight: 800; color: var(--gray5); margin-top: 10px; }
+  .profile-email { font-size: 11px; color: var(--gray3); margin-top: 2px; }
+  .profile-edit-btn {
+    margin-top: 10px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 20px;
+    font-family: var(--font); font-size: 11px; font-weight: 600;
+    cursor: pointer;
+  }
+
+  .stats-row {
+    display: flex;
+    margin: 16px;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .stat-item {
+    flex: 1;
+    padding: 14px 10px;
+    text-align: center;
+    border-right: 1px solid var(--gray2);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 18px; font-weight: 800; color: var(--dark); }
+  .stat-label { font-size: 9px; color: var(--gray3); margin-top: 2px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .menu-group { margin: 0 16px 16px; }
+  .menu-group-title { font-size: 10px; font-weight: 700; color: var(--gray3); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; padding-left: 2px; }
+  .menu-item {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .menu-icon-box {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .menu-icon-box.green { background: rgba(42,138,42,0.12); }
+  .menu-icon-box.orange { background: rgba(212,130,58,0.12); }
+  .menu-icon-box.blue { background: rgba(58,100,212,0.12); }
+  .menu-icon-box.red { background: rgba(224,82,82,0.12); }
+  .menu-icon-box.purple { background: rgba(130,58,212,0.12); }
+  .menu-text { flex: 1; }
+  .menu-text-title { font-size: 12px; font-weight: 600; color: var(--gray5); }
+  .menu-text-sub { font-size: 10px; color: var(--gray3); margin-top: 1px; }
+  .menu-chevron { color: var(--gray3); font-size: 12px; }
+  .menu-badge {
+    background: var(--orange);
+    color: white;
+    font-size: 9px; font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ══════════════════════════════════════
+     FAVORIT PAGE (NEW)
+  ══════════════════════════════════════ */
+  .fav-header {
+    padding: 16px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .fav-title { font-size: 20px; font-weight: 800; color: var(--gray5); }
+  .fav-count { font-size: 11px; color: var(--gray3); margin-top: 2px; }
+  .fav-sort {
+    background: white;
+    border: 1.5px solid var(--gray2);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 10px; font-weight: 600; color: var(--gray5);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .fav-tabs {
+    display: flex; gap: 0;
+    margin: 0 16px 14px;
+    background: var(--gray2);
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .fav-tab {
+    flex: 1;
+    padding: 7px;
+    border-radius: 8px;
+    font-size: 11px; font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    color: var(--gray4);
+  }
+  .fav-tab.active {
+    background: white;
+    color: var(--dark);
+    box-shadow: var(--shadow);
+  }
+
+  .fav-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 16px 16px;
+  }
+  .fav-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .fav-card-img-wrap {
+    position: relative;
+  }
+  .fav-card-img {
+    width: 100%; height: 120px;
+    object-fit: cover;
+    background: var(--gray2);
+    display: block;
+  }
+  .fav-heart {
+    position: absolute; top: 8px; right: 8px;
+    width: 28px; height: 28px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .fav-card-info { padding: 10px; }
+  .fav-card-name { font-size: 11px; font-weight: 700; color: var(--gray5); margin-bottom: 2px; line-height: 1.3; }
+  .fav-card-cat { font-size: 9px; color: var(--gray3); margin-bottom: 6px; }
+  .fav-card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .fav-card-price { font-size: 13px; font-weight: 800; color: var(--dark); }
+  .fav-add-btn {
+    width: 26px; height: 26px;
+    background: var(--dark);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px;
+    cursor: pointer;
+  }
+
+  .empty-fav {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 40px 20px;
+    color: var(--gray3);
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-text { font-size: 13px; font-weight: 600; color: var(--gray4); margin-bottom: 4px; }
+  .empty-sub { font-size: 11px; text-align: center; line-height: 1.5; }
+
+  /* ══════════════════════════════════════
+     COMPONENT LIBRARY
+  ══════════════════════════════════════ */
+  .comp-section {
+    background: #f0ebe2;
+    border-radius: 24px;
+    padding: 40px;
+    margin-top: 16px;
+  }
+
+  .comp-section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+  }
+  .comp-section-sub {
+    font-size: 13px;
+    color: var(--gray4);
+    margin-bottom: 32px;
+  }
+
+  .comp-group { margin-bottom: 40px; }
+  .comp-group-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray4);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .comp-count {
+    background: var(--dark);
+    color: white;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  .comp-variants-row {
+    display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;
+  }
+
+  .comp-variant {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  }
+  .comp-variant-label {
+    font-size: 10px;
+    color: var(--gray4);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* BUTTON VARIANTS */
+  .btn { border: none; cursor: pointer; font-family: var(--font); font-weight: 700; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.15s; }
+  .btn:hover { opacity: 0.85; }
+  .btn-primary { background: var(--dark); color: white; padding: 12px 24px; font-size: 13px; }
+  .btn-secondary { background: white; color: var(--dark); padding: 12px 24px; font-size: 13px; border: 2px solid var(--dark); }
+  .btn-ghost { background: transparent; color: var(--dark); padding: 12px 24px; font-size: 13px; border: 2px solid var(--gray2); }
+  .btn-danger { background: var(--red); color: white; padding: 12px 24px; font-size: 13px; }
+  .btn-sm { padding: 8px 16px; font-size: 11px; }
+  .btn-lg { padding: 15px 32px; font-size: 15px; }
+  .btn-icon { padding: 10px; border-radius: 10px; }
+
+  /* INPUT VARIANTS */
+  .input-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 200px; }
+  .input-label { font-size: 11px; font-weight: 700; color: var(--gray5); }
+  .input-field {
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-family: var(--font); font-size: 12px;
+    outline: none;
+    width: 100%;
+  }
+  .input-default { border: 1.5px solid var(--gray2); background: white; color: var(--gray5); }
+  .input-default::placeholder { color: var(--gray3); }
+  .input-focus { border: 1.5px solid var(--dark); background: white; color: var(--gray5); }
+  .input-error { border: 1.5px solid var(--red); background: rgba(224,82,82,0.04); color: var(--gray5); }
+  .input-disabled { border: 1.5px solid var(--gray2); background: var(--gray1); color: var(--gray3); cursor: not-allowed; }
+  .input-hint { font-size: 10px; margin-top: 2px; }
+  .hint-normal { color: var(--gray3); }
+  .hint-error { color: var(--red); }
+
+  /* BADGE VARIANTS */
+  .badge-comp {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+  }
+  .badge-success { background: rgba(42,138,42,0.1); color: var(--green); }
+  .badge-warning { background: rgba(212,130,58,0.12); color: var(--orange); }
+  .badge-danger { background: rgba(224,82,82,0.1); color: var(--red); }
+  .badge-neutral { background: var(--gray2); color: var(--gray4); }
+  .badge-dark { background: var(--dark); color: white; }
+
+  /* CARD VARIANTS */
+  .comp-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    width: 160px;
+    box-shadow: var(--shadow);
+    background: white;
+  }
+  .comp-card-img { width: 100%; height: 110px; object-fit: cover; background: var(--gray2); display: block; }
+  .comp-card-body { padding: 10px; }
+  .comp-card-tag { font-size: 9px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .comp-card-title { font-size: 12px; font-weight: 700; color: var(--gray5); margin-bottom: 2px; }
+  .comp-card-sub { font-size: 10px; color: var(--gray3); }
+  .comp-card-price { font-size: 14px; font-weight: 800; color: var(--dark); margin: 6px 0; }
+  .comp-card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .comp-card-btn { background: var(--dark); color: white; border: none; border-radius: 6px; padding: 5px 10px; font-size: 10px; font-weight: 700; cursor: pointer; }
+
+  .comp-card-horizontal {
+    display: flex; gap: 10px;
+    border-radius: var(--radius);
+    background: white;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    width: 260px;
+  }
+  .comp-card-h-img { width: 80px; height: 80px; object-fit: cover; background: var(--gray2); flex-shrink: 0; }
+  .comp-card-h-body { padding: 10px; flex: 1; }
+
+  .comp-card-featured {
+    border-radius: var(--radius);
+    background: var(--dark);
+    overflow: hidden;
+    width: 220px;
+    padding: 20px;
+    position: relative;
+  }
+  .comp-card-featured-tag { font-size: 9px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .comp-card-featured-title { font-size: 15px; font-weight: 800; color: white; line-height: 1.2; margin-bottom: 8px; }
+  .comp-card-featured-price { font-size: 18px; font-weight: 800; color: var(--orange); }
+
+  /* ALERT VARIANTS */
+  .alert {
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex; gap: 10px; align-items: flex-start;
+    width: 260px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-body {}
+  .alert-title { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+  .alert-text { font-size: 11px; line-height: 1.5; }
+  .alert-success { background: rgba(42,138,42,0.08); border-left: 3px solid var(--green); }
+  .alert-success .alert-title { color: var(--green); }
+  .alert-success .alert-text { color: var(--gray4); }
+  .alert-warning { background: rgba(212,130,58,0.08); border-left: 3px solid var(--orange); }
+  .alert-warning .alert-title { color: var(--orange); }
+  .alert-warning .alert-text { color: var(--gray4); }
+  .alert-error { background: rgba(224,82,82,0.08); border-left: 3px solid var(--red); }
+  .alert-error .alert-title { color: var(--red); }
+  .alert-error .alert-text { color: var(--gray4); }
+  .alert-info { background: rgba(58,100,212,0.08); border-left: 3px solid #3a64d4; }
+  .alert-info .alert-title { color: #3a64d4; }
+  .alert-info .alert-text { color: var(--gray4); }
+
+  /* BOTTOM NAV VARIANTS */
+  .bnav-preview {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray2);
+    overflow: hidden;
+    width: 280px;
+    box-shadow: var(--shadow);
+  }
+  .bnav-bar {
+    display: flex;
+    border-top: 1px solid var(--gray2);
+    padding: 8px 0 4px;
+  }
+  .bnav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 4px 0; cursor: pointer;
+  }
+  .bnav-item .ni { font-size: 17px; color: var(--gray3); }
+  .bnav-item.act .ni { color: var(--dark); }
+  .bnav-item span { font-size: 9px; color: var(--gray3); font-weight: 500; }
+  .bnav-item.act span { color: var(--dark); font-weight: 700; }
+  .bnav-dot { width: 4px; height: 4px; background: var(--dark); border-radius: 50%; }
+
+  /* Floating variant */
+  .bnav-floating {
+    background: var(--dark);
+    border-radius: 24px;
+    padding: 10px 16px;
+    display: flex; gap: 4px;
+    width: 260px;
+    justify-content: space-around;
+    box-shadow: 0 8px 32px rgba(26,46,26,0.35);
+  }
+  .bnav-f-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 14px; cursor: pointer; }
+  .bnav-f-item.act { background: rgba(255,255,255,0.12); }
+  .bnav-f-item .ni { font-size: 17px; color: rgba(255,255,255,0.4); }
+  .bnav-f-item.act .ni { color: white; }
+  .bnav-f-item span { font-size: 9px; color: rgba(255,255,255,0.4); font-weight: 600; }
+  .bnav-f-item.act span { color: white; }
+
+  /* Center action variant */
+  .bnav-center {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray2);
+    padding: 8px 8px 4px;
+    display: flex; align-items: center;
+    width: 280px;
+    box-shadow: var(--shadow);
+  }
+  .bnav-center-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+  .bnav-center-item .ni { font-size: 17px; color: var(--gray3); }
+  .bnav-center-item.act .ni { color: var(--dark); }
+  .bnav-center-item span { font-size: 9px; color: var(--gray3); font-weight: 500; }
+  .bnav-center-item.act span { color: var(--dark); font-weight: 700; }
+  .bnav-center-fab {
+    width: 48px; height: 48px;
+    background: var(--dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    color: white;
+    box-shadow: 0 4px 16px rgba(26,46,26,0.35);
+    margin: -20px 8px 0;
+    flex-shrink: 0;
+  }
+
+  /* ── SEPARATOR LABEL ── */
+  .sep { height: 1px; background: var(--gray2); margin: 32px 0; }
+  .frame-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .frame-desc { font-size: 13px; color: var(--gray4); margin-bottom: 24px; }
+</style>
+</head>
+<body>
+<div class="design-canvas">
+
+  <!-- ── PAGE TITLE ── -->
+  <div style="margin-bottom: 40px;">
+    <p class="section-label">UI Design System</p>
+    <h1 class="page-title">grin.store</h1>
+    <p class="page-subtitle">5 Halaman · Component Library dengan 5 komponen, minimal 3 variant masing-masing</p>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       EXISTING 3 PAGES
+  ══════════════════════════════════════ -->
+  <p class="section-label">Halaman Utama (Existing)</p>
+  <div class="phones-row">
+
+    <!-- ── HOME ── -->
+    <div class="phone-wrapper">
+      <span class="phone-label">Home</span>
+      <div class="phone">
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span class="time">23:59</span>
+          <div class="icons"><span>▲</span><span>WiFi</span><span>🔋</span></div>
+        </div>
+        <!-- Navbar -->
+        <div class="navbar">
+          <div class="logo"><span>grin.</span>store</div>
+          <div class="nav-icons">
+            <div class="icon-wrap">
+              <div class="nav-icon">🛒</div>
+              <div class="badge">3</div>
+            </div>
+          </div>
+        </div>
+        <!-- Body -->
+        <div class="phone-body">
+          <!-- Search -->
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Cari produk...">
+          </div>
+          <!-- Hero -->
+          <div class="hero-banner">
+            <div class="hero-eyebrow">New Arrival</div>
+            <div class="hero-title">Koleksi<br>Terbaru<br>2026</div>
+            <div class="hero-sub">Temukan pilihan terbaik</div>
+            <button class="hero-btn">Belanja Sekarang →</button>
+            <div class="hero-img-row">
+              <img class="hero-img-placeholder" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=180&h=160&fit=crop&crop=center" alt="watch" />
+              <img class="hero-img-placeholder" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=180&h=150&fit=crop&crop=center" alt="shoe" />
+            </div>
+          </div>
+          <!-- Dots -->
+          <div class="hero-dots">
+            <div class="hero-dot active"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+          </div>
+          <!-- Kategori -->
+          <div class="section-header"><span class="section-title">Kategori</span></div>
+          <div class="categories-row">
+            <div class="cat-item">
+              <div class="cat-icon-box active"><span>⊞</span></div>
+              <span class="cat-label">Semua</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-icon-box"><span>⚡</span></div>
+              <span class="cat-label">Elektronik</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-icon-box"><span>👕</span></div>
+              <span class="cat-label">Fashion</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-icon-box"><span>🏠</span></div>
+              <span class="cat-label">Rumah</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-icon-box"><span>👜</span></div>
+              <span class="cat-label">Tas</span>
+            </div>
+          </div>
+          <!-- Produk Populer -->
+          <div class="section-header" style="margin-top:16px;">
+            <span class="section-title">Produk Populer</span>
+            <span class="see-all">Lihat Semua →</span>
+          </div>
+          <div class="products-row">
+            <div class="product-card">
+              <img class="product-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=280&h=220&fit=crop&crop=center" alt="Jam Tangan">
+              <div class="product-info">
+                <div class="product-name">Jam Tangan Klasik</div>
+                <div class="product-category">Elektronik</div>
+                <div class="product-price">Rp 350.000</div>
+                <button class="add-btn">+ Keranjang</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img class="product-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=280&h=220&fit=crop&crop=center" alt="Sepatu">
+              <div class="product-info">
+                <div class="product-name">Sepatu Lari</div>
+                <div class="product-category">Fashion</div>
+                <div class="product-price">Rp 450.000</div>
+                <button class="add-btn">+ Keranjang</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img class="product-img" src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=280&h=220&fit=crop&crop=center" alt="Parfum">
+              <div class="product-info">
+                <div class="product-name">Parfum Elegan</div>
+                <div class="product-category">Kecantikan</div>
+                <div class="product-price">Rp 220.000</div>
+                <button class="add-btn">+ Keranjang</button>
+              </div>
+            </div>
+          </div>
+          <!-- Baru Ditambahkan -->
+          <div class="section-header">
+            <span class="section-title">Baru Ditambahkan</span>
+            <span class="see-all">Lihat Semua →</span>
+          </div>
+          <div class="new-grid">
+            <div class="new-card">
+              <img class="new-card-img" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=320&h=240&fit=crop&crop=center" alt="Sneaker">
+              <div class="new-card-info">
+                <div class="new-badge">Baru</div>
+                <div class="product-name">Sneaker Premium</div>
+                <div class="product-category">Fashion</div>
+                <div class="product-price">Rp 680.000</div>
+              </div>
+            </div>
+            <div class="new-card">
+              <img class="new-card-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=320&h=240&fit=crop&crop=center" alt="Headphone">
+              <div class="new-card-info">
+                <div class="new-badge green">Hot</div>
+                <div class="product-name">Headphone Pro</div>
+                <div class="product-category">Elektronik</div>
+                <div class="product-price">Rp 1.200.000</div>
+              </div>
+            </div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+          <div class="bottom-nav-item active">
+            <span class="nav-icon-svg">⌂</span>
+            <span>Home</span>
+            <div class="active-dot"></div>
+          </div>
+          <div class="bottom-nav-item">
+            <span class="nav-icon-svg">🛒</span>
+            <span>Cart</span>
+          </div>
+          <div class="bottom-nav-item">
+            <span class="nav-icon-svg">♡</span>
+            <span>Favorit</span>
+          </div>
+          <div class="bottom-nav-item">
+            <span class="nav-icon-svg">👤</span>
+            <span>Profil</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DETAIL ── -->
+    <div class="phone-wrapper">
+      <span class="phone-label">Detail Produk</span>
+      <div class="phone">
+        <div class="status-bar">
+          <span class="time">23:59</span>
+          <div class="icons"><span>▲</span><span>WiFi</span><span>🔋</span></div>
+        </div>
+        <div class="navbar">
+          <div class="logo"><span>grin.</span>store</div>
+          <div class="nav-icons">
+            <div class="icon-wrap">
+              <div class="nav-icon">🛒</div>
+              <div class="badge">3</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="detail-img-box">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=640&h=400&fit=crop&crop=center" alt="product">
+            <div class="detail-back">←</div>
+            <div class="detail-tag">Terlaris</div>
+          </div>
+          <div class="detail-content">
+            <div class="breadcrumb">Elektronik · Aksesoris</div>
+            <div class="detail-title">Jam Tangan Klasik Premium</div>
+            <div class="detail-price">Rp 350.000</div>
+            <div class="stock-badge">✓ Stok: 10 tersedia</div>
+            <div class="opt-label">Warna</div>
+            <div class="opts-row">
+              <div class="opt-chip active">Hitam</div>
+              <div class="opt-chip">Cokelat</div>
+              <div class="opt-chip">Silver</div>
+            </div>
+            <div class="opt-label">Ukuran Tali</div>
+            <div class="opts-row">
+              <div class="opt-chip">S</div>
+              <div class="opt-chip active">M</div>
+              <div class="opt-chip">L</div>
+            </div>
+            <div class="divider"></div>
+            <div class="opt-label">Deskripsi</div>
+            <div class="desc-text">Jam tangan klasik premium dengan desain elegan dan material berkualitas tinggi. Cocok untuk berbagai kesempatan formal maupun kasual. Tahan air hingga 30 meter, dilengkapi garansi resmi 1 tahun.</div>
+          </div>
+        </div>
+        <div class="detail-footer">
+          <div class="qty-control">
+            <span class="qty-btn">−</span>
+            <span class="qty-num">1</span>
+            <span class="qty-btn">+</span>
+          </div>
+          <button class="cart-btn">🛒 Tambah ke Keranjang</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CART ── -->
+    <div class="phone-wrapper">
+      <span class="phone-label">Keranjang</span>
+      <div class="phone">
+        <div class="status-bar">
+          <span class="time">23:59</span>
+          <div class="icons"><span>▲</span><span>WiFi</span><span>🔋</span></div>
+        </div>
+        <div class="navbar">
+          <div class="logo"><span>grin.</span>store</div>
+          <div class="nav-icons">
+            <div class="icon-wrap">
+              <div class="nav-icon">🛒</div>
+              <div class="badge">3</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="cart-header">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <div class="cart-title">Keranjang Belanja</div>
+                <div class="cart-subtitle">3 produk dipilih</div>
+              </div>
+              <span class="cart-clear">Hapus Semua</span>
+            </div>
+          </div>
+          <div class="cart-item">
+            <img class="cart-item-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=128&h=128&fit=crop&crop=center" alt="Jam">
+            <div class="cart-item-info">
+              <div class="cart-item-name">Jam Tangan Klasik Premium</div>
+              <div class="cart-item-variant">Hitam / M</div>
+              <div class="cart-item-row">
+                <span class="cart-item-price">Rp 350.000</span>
+                <div class="cart-qty">
+                  <span class="cart-qty-btn">−</span>
+                  <span class="cart-qty-num">1</span>
+                  <span class="cart-qty-btn">+</span>
+                </div>
+              </div>
+            </div>
+            <span class="delete-btn">🗑</span>
+          </div>
+          <div class="cart-item">
+            <img class="cart-item-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=128&h=128&fit=crop&crop=center" alt="Sepatu">
+            <div class="cart-item-info">
+              <div class="cart-item-name">Sepatu Lari Sporty</div>
+              <div class="cart-item-variant">Hitam / 42</div>
+              <div class="cart-item-row">
+                <span class="cart-item-price">Rp 450.000</span>
+                <div class="cart-qty">
+                  <span class="cart-qty-btn">−</span>
+                  <span class="cart-qty-num">1</span>
+                  <span class="cart-qty-btn">+</span>
+                </div>
+              </div>
+            </div>
+            <span class="delete-btn">🗑</span>
+          </div>
+          <div class="cart-item">
+            <img class="cart-item-img" src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=128&h=128&fit=crop&crop=center" alt="Parfum">
+            <div class="cart-item-info">
+              <div class="cart-item-name">Parfum Elegan</div>
+              <div class="cart-item-variant">Original / Unisex</div>
+              <div class="cart-item-row">
+                <span class="cart-item-price">Rp 220.000</span>
+                <div class="cart-qty">
+                  <span class="cart-qty-btn">−</span>
+                  <span class="cart-qty-num">1</span>
+                  <span class="cart-qty-btn">+</span>
+                </div>
+              </div>
+            </div>
+            <span class="delete-btn">🗑</span>
+          </div>
+          <div class="promo-box">
+            <input class="promo-input" type="text" placeholder="Kode promo / voucher">
+            <button class="promo-apply">Pakai</button>
+          </div>
+          <div class="summary-box">
+            <div class="summary-title">Ringkasan Pesanan</div>
+            <div class="summary-row"><span>Subtotal (3 item)</span><span>Rp 1.020.000</span></div>
+            <div class="summary-row"><span>Ongkir</span><span>Rp 15.000</span></div>
+            <div class="summary-row"><span>Diskon Promo</span><span style="color:var(--green);">− Rp 0</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-total-row">
+              <span class="summary-total-label">Total Bayar</span>
+              <span class="summary-total-price">Rp 1.035.000</span>
+            </div>
+          </div>
+          <button class="checkout-btn">Lanjut ke Pembayaran →</button>
+        </div>
+        <div class="bottom-nav">
+          <div class="bottom-nav-item"><span class="nav-icon-svg">⌂</span><span>Home</span></div>
+          <div class="bottom-nav-item active"><span class="nav-icon-svg">🛒</span><span>Cart</span><div class="active-dot"></div></div>
+          <div class="bottom-nav-item"><span class="nav-icon-svg">♡</span><span>Favorit</span></div>
+          <div class="bottom-nav-item"><span class="nav-icon-svg">👤</span><span>Profil</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /phones-row -->
+
+  <!-- ══════════════════════════════════════
+       NEW 2 PAGES
+  ══════════════════════════════════════ -->
+  <p class="section-label">Halaman Baru</p>
+  <div class="phones-row">
+
+    <!-- ── PROFIL (NEW) ── -->
+    <div class="phone-wrapper">
+      <span class="phone-label">Profil ✦ Baru</span>
+      <div class="phone">
+        <div class="status-bar">
+          <span class="time">23:59</span>
+          <div class="icons"><span>▲</span><span>WiFi</span><span>🔋</span></div>
+        </div>
+        <div class="phone-body">
+          <!-- Cover -->
+          <div class="profile-cover">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a2e1a 0%,#2a5a2a 100%);"></div>
+            <div style="position:absolute;top:12px;left:16px;font-size:14px;font-weight:800;color:white;z-index:1;"><span style="color:var(--orange);">grin.</span>store</div>
+            <div style="position:absolute;top:12px;right:16px;z-index:1;">
+              <div class="nav-icon" style="font-size:14px;">⚙️</div>
+            </div>
+            <div class="profile-cover-accent"></div>
+          </div>
+          <!-- Avatar -->
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar">
+              <img class="avatar-img" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=160&h=160&fit=crop&crop=face" alt="avatar">
+            </div>
+            <div class="profile-name">Ahmad Rizky</div>
+            <div class="profile-email">ahmad.rizky@email.com</div>
+            <button class="profile-edit-btn">✏️ Edit Profil</button>
+          </div>
+          <!-- Stats -->
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-num">24</div>
+              <div class="stat-label">Pesanan</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">8</div>
+              <div class="stat-label">Ulasan</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">31</div>
+              <div class="stat-label">Favorit</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">⭐ 4.9</div>
+              <div class="stat-label">Rating</div>
+            </div>
+          </div>
+          <!-- Menu Transaksi -->
+          <div class="menu-group">
+            <div class="menu-group-title">Transaksi Saya</div>
+            <div class="menu-item">
+              <div class="menu-icon-box orange">📦</div>
+              <div class="menu-text">
+                <div class="menu-text-title">Pesanan Saya</div>
+                <div class="menu-text-sub">Cek status & riwayat</div>
+              </div>
+              <div class="menu-badge">2</div>
+              <span class="menu-chevron">›</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-icon-box green">✅</div>
+              <div class="menu-text">
+                <div class="menu-text-title">Selesai</div>
+                <div class="menu-text-sub">22 pesanan selesai</div>
+              </div>
+              <span class="menu-chevron">›</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-icon-box blue">↩️</div>
+              <div class="menu-text">
+                <div class="menu-text-title">Pengembalian</div>
+                <div class="menu-text-sub">Retur & refund</div>
+              </div>
+              <span class="menu-chevron">›</span>
+            </div>
+          </div>
+          <!-- Menu Akun -->
+          <div class="menu-group">
+            <div class="menu-group-title">Pengaturan Akun</div>
+            <div class="menu-item">
+              <div class="menu-icon-box purple">📍</div>
+              <div class="menu-text">
+                <div class="menu-text-title">Alamat Pengiriman</div>
+                <div class="menu-text-sub">3 alamat tersimpan</div>
+              </div>
+              <span class="menu-chevron">›</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-icon-box orange">💳</div>
+              <div class="menu-text">
+                <div class="menu-text-title">Metode Pembayaran</div>
+                <div class="menu-text-sub">Kartu, e-wallet, COD</div>
+              </div>
+              <span class="menu-chevron">›</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-icon-box green">🔔</div>
+              <div class="menu-text">
+                <div class="menu-text-title">Notifikasi</div>
+                <div class="menu-text-sub">Kelola preferensi</div>
+              </div>
+              <span class="menu-chevron">›</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-icon-box red">🚪</div>
+              <div class="menu-text">
+                <div class="menu-text-title">Keluar</div>
+                <div class="menu-text-sub">Logout dari akun</div>
+              </div>
+              <span class="menu-chevron" style="color:var(--red);">›</span>
+            </div>
+          </div>
+          <div style="height:8px;"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="bottom-nav-item"><span class="nav-icon-svg">⌂</span><span>Home</span></div>
+          <div class="bottom-nav-item"><span class="nav-icon-svg">🛒</span><span>Cart</span></div>
+          <div class="bottom-nav-item"><span class="nav-icon-svg">♡</span><span>Favorit</span></div>
+          <div class="bottom-nav-item active"><span class="nav-icon-svg">👤</span><span>Profil</span><div class="active-dot"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FAVORIT (NEW) ── -->
+    <div class="phone-wrapper">
+      <span class="phone-label">Favorit ✦ Baru</span>
+      <div class="phone">
+        <div class="status-bar">
+          <span class="time">23:59</span>
+          <div class="icons"><span>▲</span><span>WiFi</span><span>🔋</span></div>
+        </div>
+        <div class="navbar">
+          <div class="logo"><span>grin.</span>store</div>
+          <div class="nav-icons">
+            <div class="icon-wrap">
+              <div class="nav-icon">🛒</div>
+              <div class="badge">3</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="fav-header">
+            <div>
+              <div class="fav-title">Favoritku</div>
+              <div class="fav-count">6 produk disimpan</div>
+            </div>
+            <div class="fav-sort">⇅ Urutkan</div>
+          </div>
+          <!-- Tabs -->
+          <div class="fav-tabs">
+            <div class="fav-tab active">Semua</div>
+            <div class="fav-tab">Fashion</div>
+            <div class="fav-tab">Elektronik</div>
+          </div>
+          <!-- Grid -->
+          <div class="fav-grid">
+            <div class="fav-card">
+              <div class="fav-card-img-wrap">
+                <img class="fav-card-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=280&h=240&fit=crop&crop=center" alt="Jam">
+                <div class="fav-heart">❤️</div>
+              </div>
+              <div class="fav-card-info">
+                <div class="fav-card-name">Jam Tangan Klasik Premium</div>
+                <div class="fav-card-cat">Elektronik</div>
+                <div class="fav-card-footer">
+                  <span class="fav-card-price">Rp 350.000</span>
+                  <div class="fav-add-btn">+</div>
+                </div>
+              </div>
+            </div>
+            <div class="fav-card">
+              <div class="fav-card-img-wrap">
+                <img class="fav-card-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=280&h=240&fit=crop&crop=center" alt="Sepatu">
+                <div class="fav-heart">❤️</div>
+              </div>
+              <div class="fav-card-info">
+                <div class="fav-card-name">Sepatu Lari Sporty</div>
+                <div class="fav-card-cat">Fashion</div>
+                <div class="fav-card-footer">
+                  <span class="fav-card-price">Rp 450.000</span>
+                  <div class="fav-add-btn">+</div>
+                </div>
+              </div>
+            </div>
+            <div class="fav-card">
+              <div class="fav-card-img-wrap">
+                <img class="fav-card-img" src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=280&h=240&fit=crop&crop=center" alt="Parfum">
+                <div class="fav-heart">❤️</div>
+              </div>
+              <div class="fav-card-info">
+                <div class="fav-card-name">Parfum Elegan</div>
+                <div class="fav-card-cat">Kecantikan</div>
+                <div class="fav-card-footer">
+                  <span class="fav-card-price">Rp 220.000</span>
+                  <div class="fav-add-btn">+</div>
+                </div>
+              </div>
+            </div>
+            <div class="fav-card">
+              <div class="fav-card-img-wrap">
+                <img class="fav-card-img" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=280&h=240&fit=crop&crop=center" alt="Sneaker">
+                <div class="fav-heart">❤️</div>
+              </div>
+              <div class="fav-card-info">
+                <div class="fav-card-name">Sneaker Premium</div>
+                <div class="fav-card-cat">Fashion</div>
+                <div class="fav-card-footer">
+                  <span class="fav-card-price">Rp 680.000</span>
+                  <div class="fav-add-btn">+</div>
+                </div>
+              </div>
+            </div>
+            <div class="fav-card">
+              <div class="fav-card-img-wrap">
+                <img class="fav-card-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=280&h=240&fit=crop&crop=center" alt="Headphone">
+                <div class="fav-heart">❤️</div>
+              </div>
+              <div class="fav-card-info">
+                <div class="fav-card-name">Headphone Pro</div>
+                <div class="fav-card-cat">Elektronik</div>
+                <div class="fav-card-footer">
+                  <span class="fav-card-price">Rp 1.200.000</span>
+                  <div class="fav-add-btn">+</div>
+                </div>
+              </div>
+            </div>
+            <div class="fav-card">
+              <div class="fav-card-img-wrap">
+                <img class="fav-card-img" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=280&h=240&fit=crop&crop=center" alt="Kamera">
+                <div class="fav-heart">❤️</div>
+              </div>
+              <div class="fav-card-info">
+                <div class="fav-card-name">Kamera Instan</div>
+                <div class="fav-card-cat">Elektronik</div>
+                <div class="fav-card-footer">
+                  <span class="fav-card-price">Rp 890.000</span>
+                  <div class="fav-add-btn">+</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="height:8px;"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="bottom-nav-item"><span class="nav-icon-svg">⌂</span><span>Home</span></div>
+          <div class="bottom-nav-item"><span class="nav-icon-svg">🛒</span><span>Cart</span></div>
+          <div class="bottom-nav-item active"><span class="nav-icon-svg">♡</span><span>Favorit</span><div class="active-dot"></div></div>
+          <div class="bottom-nav-item"><span class="nav-icon-svg">👤</span><span>Profil</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /phones-row -->
+
+
+  <!-- ══════════════════════════════════════
+       COMPONENT LIBRARY
+  ══════════════════════════════════════ -->
+  <div class="comp-section">
+    <p class="section-label" style="margin-bottom:6px;">Design System</p>
+    <h2 class="comp-section-title">Component Library</h2>
+    <p class="comp-section-sub">5 komponen utama, masing-masing dengan minimal 3 variant · grin.store UI System</p>
+
+    <!-- ── 1. BUTTON ── -->
+    <div class="comp-group">
+      <div class="comp-group-title">Button <span class="comp-count">5 variant</span></div>
+      <div class="comp-variants-row">
+        <div class="comp-variant">
+          <span class="comp-variant-label">Primary</span>
+          <button class="btn btn-primary">Beli Sekarang</button>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Secondary</span>
+          <button class="btn btn-secondary">+ Keranjang</button>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Ghost</span>
+          <button class="btn btn-ghost">Lihat Detail</button>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Danger</span>
+          <button class="btn btn-danger btn-sm">🗑 Hapus</button>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Large</span>
+          <button class="btn btn-primary btn-lg">Checkout →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. INPUT FIELD ── -->
+    <div class="comp-group">
+      <div class="comp-group-title">Input Field <span class="comp-count">4 variant</span></div>
+      <div class="comp-variants-row">
+        <div class="comp-variant">
+          <span class="comp-variant-label">Default</span>
+          <div class="input-wrap">
+            <label class="input-label">Nama Lengkap</label>
+            <input class="input-field input-default" type="text" placeholder="Masukkan nama...">
+            <span class="input-hint hint-normal">Nama sesuai KTP</span>
+          </div>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Focused</span>
+          <div class="input-wrap">
+            <label class="input-label">Email</label>
+            <input class="input-field input-focus" type="text" value="ahmad@email.com">
+            <span class="input-hint hint-normal">Aktif saat dipilih</span>
+          </div>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Error</span>
+          <div class="input-wrap">
+            <label class="input-label">No. Telepon</label>
+            <input class="input-field input-error" type="text" value="08123abc">
+            <span class="input-hint hint-error">⚠ Format tidak valid</span>
+          </div>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Disabled</span>
+          <div class="input-wrap">
+            <label class="input-label" style="color:var(--gray3);">Kode Referral</label>
+            <input class="input-field input-disabled" type="text" placeholder="Tidak tersedia" disabled>
+            <span class="input-hint hint-normal">Tidak dapat diubah</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 3. BADGE / CHIP ── -->
+    <div class="comp-group">
+      <div class="comp-group-title">Badge &amp; Chip <span class="comp-count">5 variant</span></div>
+      <div class="comp-variants-row" style="align-items:center;">
+        <div class="comp-variant">
+          <span class="comp-variant-label">Success</span>
+          <span class="badge-comp badge-success">✓ Tersedia</span>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Warning</span>
+          <span class="badge-comp badge-warning">⚡ Terbatas</span>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Danger</span>
+          <span class="badge-comp badge-danger">✕ Habis</span>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Neutral</span>
+          <span class="badge-comp badge-neutral">Baru Tiba</span>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Dark</span>
+          <span class="badge-comp badge-dark">🔥 Terlaris</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 4. PRODUCT CARD ── -->
+    <div class="comp-group">
+      <div class="comp-group-title">Product Card <span class="comp-count">3 variant</span></div>
+      <div class="comp-variants-row">
+        <div class="comp-variant">
+          <span class="comp-variant-label">Vertical (default)</span>
+          <div class="comp-card">
+            <img class="comp-card-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=320&h=220&fit=crop&crop=center" alt="">
+            <div class="comp-card-body">
+              <div class="comp-card-tag">Elektronik</div>
+              <div class="comp-card-title">Jam Tangan Klasik</div>
+              <div class="comp-card-price">Rp 350.000</div>
+              <div class="comp-card-footer">
+                <span class="badge-comp badge-success" style="font-size:9px;padding:3px 7px;">Stok ada</span>
+                <button class="comp-card-btn">+ Keranjang</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Horizontal</span>
+          <div class="comp-card-horizontal">
+            <img class="comp-card-h-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=160&h=160&fit=crop&crop=center" alt="">
+            <div class="comp-card-h-body">
+              <div class="comp-card-tag">Fashion</div>
+              <div class="comp-card-title">Sepatu Lari</div>
+              <div class="comp-card-sub">Hitam · Size 42</div>
+              <div class="comp-card-price">Rp 450.000</div>
+              <button class="comp-card-btn">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Featured (Dark)</span>
+          <div class="comp-card-featured">
+            <div class="comp-card-featured-tag">⚡ Flash Sale</div>
+            <div class="comp-card-featured-title">Headphone<br>Pro Max</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin:4px 0 10px;text-decoration:line-through;">Rp 1.500.000</div>
+            <div class="comp-card-featured-price">Rp 1.200.000</div>
+            <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;justify-content:center;">Beli Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 5. ALERT ── -->
+    <div class="comp-group">
+      <div class="comp-group-title">Alert / Notification <span class="comp-count">4 variant</span></div>
+      <div class="comp-variants-row" style="flex-direction:column;">
+        <div class="comp-variants-row">
+          <div class="comp-variant">
+            <span class="comp-variant-label">Success</span>
+            <div class="alert alert-success">
+              <span class="alert-icon">✅</span>
+              <div class="alert-body">
+                <div class="alert-title">Pesanan Berhasil!</div>
+                <div class="alert-text">Pesanan kamu sedang diproses dan akan segera dikirim.</div>
+              </div>
+            </div>
+          </div>
+          <div class="comp-variant">
+            <span class="comp-variant-label">Warning</span>
+            <div class="alert alert-warning">
+              <span class="alert-icon">⚠️</span>
+              <div class="alert-body">
+                <div class="alert-title">Stok Terbatas</div>
+                <div class="alert-text">Hanya tersisa 3 produk lagi. Segera checkout!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-variants-row" style="margin-top:12px;">
+          <div class="comp-variant">
+            <span class="comp-variant-label">Error</span>
+            <div class="alert alert-error">
+              <span class="alert-icon">❌</span>
+              <div class="alert-body">
+                <div class="alert-title">Pembayaran Gagal</div>
+                <div class="alert-text">Saldo tidak mencukupi. Silakan gunakan metode lain.</div>
+              </div>
+            </div>
+          </div>
+          <div class="comp-variant">
+            <span class="comp-variant-label">Info</span>
+            <div class="alert alert-info">
+              <span class="alert-icon">ℹ️</span>
+              <div class="alert-body">
+                <div class="alert-title">Promo Aktif</div>
+                <div class="alert-text">Gratis ongkir untuk pembelian min. Rp 200.000.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 6. BOTTOM NAVIGATION ── -->
+    <div class="comp-group">
+      <div class="comp-group-title">Bottom Navigation <span class="comp-count">3 variant</span></div>
+      <div class="comp-variants-row">
+        <div class="comp-variant">
+          <span class="comp-variant-label">Standard (Light)</span>
+          <div class="bnav-preview">
+            <div style="height:48px;background:var(--gray1);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gray3);">konten halaman</div>
+            <div class="bnav-bar">
+              <div class="bnav-item act">
+                <span class="ni">⌂</span>
+                <span>Home</span>
+                <div class="bnav-dot"></div>
+              </div>
+              <div class="bnav-item">
+                <span class="ni">🛒</span>
+                <span>Cart</span>
+              </div>
+              <div class="bnav-item">
+                <span class="ni">♡</span>
+                <span>Favorit</span>
+              </div>
+              <div class="bnav-item">
+                <span class="ni">👤</span>
+                <span>Profil</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Floating (Dark)</span>
+          <div style="background:var(--cream2);border-radius:var(--radius);padding:16px;display:inline-block;">
+            <div class="bnav-floating">
+              <div class="bnav-f-item act">
+                <span class="ni">⌂</span>
+                <span>Home</span>
+              </div>
+              <div class="bnav-f-item">
+                <span class="ni">🛒</span>
+                <span>Cart</span>
+              </div>
+              <div class="bnav-f-item">
+                <span class="ni">♡</span>
+                <span>Favorit</span>
+              </div>
+              <div class="bnav-f-item">
+                <span class="ni">👤</span>
+                <span>Profil</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-variant">
+          <span class="comp-variant-label">Center FAB</span>
+          <div class="bnav-center">
+            <div class="bnav-center-item act">
+              <span class="ni">⌂</span>
+              <span>Home</span>
+            </div>
+            <div class="bnav-center-item">
+              <span class="ni">🔍</span>
+              <span>Cari</span>
+            </div>
+            <div class="bnav-center-fab">+</div>
+            <div class="bnav-center-item">
+              <span class="ni">♡</span>
+              <span>Favorit</span>
+            </div>
+            <div class="bnav-center-item">
+              <span class="ni">👤</span>
+              <span>Profil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color + Type Tokens -->
+    <div class="comp-group">
+      <div class="comp-group-title">Color &amp; Type Tokens</div>
+      <div class="comp-variants-row" style="align-items:center;">
+        <div style="display:flex;gap:8px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="width:48px;height:48px;background:#1a2e1a;border-radius:12px;"></div>
+            <span style="font-size:9px;color:var(--gray4);font-weight:600;">Dark</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="width:48px;height:48px;background:#d4823a;border-radius:12px;"></div>
+            <span style="font-size:9px;color:var(--gray4);font-weight:600;">Orange</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="width:48px;height:48px;background:#f5f0e8;border-radius:12px;border:1px solid var(--gray2);"></div>
+            <span style="font-size:9px;color:var(--gray4);font-weight:600;">Cream</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="width:48px;height:48px;background:#e05252;border-radius:12px;"></div>
+            <span style="font-size:9px;color:var(--gray4);font-weight:600;">Red</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="width:48px;height:48px;background:#2a8a2a;border-radius:12px;"></div>
+            <span style="font-size:9px;color:var(--gray4);font-weight:600;">Green</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="width:48px;height:48px;background:#e8e8e8;border-radius:12px;"></div>
+            <span style="font-size:9px;color:var(--gray4);font-weight:600;">Gray</span>
+          </div>
+        </div>
+        <div style="margin-left:32px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:22px;font-weight:800;color:var(--dark);letter-spacing:-0.5px;">Heading Display</div>
+          <div style="font-size:16px;font-weight:700;color:var(--gray5);">Section Title</div>
+          <div style="font-size:13px;font-weight:500;color:var(--gray4);line-height:1.6;">Body text — Inter Regular<br>untuk konten utama</div>
+          <div style="font-size:10px;font-weight:700;color:var(--gray3);letter-spacing:2px;text-transform:uppercase;">CAPTION / LABEL</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /comp-section -->
+
+  <div style="height:40px;"></div>
+</div>
+</body>
+</html>
